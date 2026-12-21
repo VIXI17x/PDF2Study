@@ -43,6 +43,7 @@ You can also run [the command-line example](examples/flashcards.mjs) from the re
 
 ```sh
 node examples/flashcards.mjs lesson.pdf > cards.tsv
+node examples/flashcards.mjs --json lesson.txt > deck.json
 ```
 
 Import as tab-separated plain text with two fields, front and back. Keep HTML disabled. The back includes the page number if known. Confirm both columns in your import preview.
@@ -78,3 +79,4 @@ export async function startReview(pdfjs, file) {
 ```
 
 Render `review.items` as editable fields. Use `review.update(0, {answer: 'chloroplasts'})` for a correction or `review.update(0, {include: false})` to skip a card. Restore it with `review.reset(0)`. Enable saving only when `review.count > 0 && review.invalidIndex === -1`. On confirmation, `review.result()` returns the selected cards with `front`, `back`, `page` and the original `source`. Discard the review on cancel. See the [editor implementation](src/editor.mjs).
+
